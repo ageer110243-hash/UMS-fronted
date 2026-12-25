@@ -1,0 +1,39 @@
+import { Routes, Route, Navigate } from "react-router-dom";
+import ProtectedRoute from "./ProtectedRoute";
+import RoleRoute from "./RoleRoute";
+import LoginPage from "../pages/auth/LoginPage";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import StudentDashboard from "../pages/student/StudentDashboard";
+import ProfessorDashboard from "../pages/professor/ProfessorDashboard";
+import HodDashboard from "../pages/hod/HodDashboard";
+import DirectorDashboard from "../pages/director/DirectorDashboard";
+import NotFoundPage from "../pages/NotFoundPage";
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<RoleRoute roles={["admin"]} />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+        </Route>
+        <Route element={<RoleRoute roles={["student"]} />}>
+          <Route path="/student" element={<StudentDashboard />} />
+        </Route>
+        <Route element={<RoleRoute roles={["professor"]} />}>
+          <Route path="/professor" element={<ProfessorDashboard />} />
+        </Route>
+        <Route element={<RoleRoute roles={["hod"]} />}>
+          <Route path="/hod" element={<HodDashboard />} />
+        </Route>
+        <Route element={<RoleRoute roles={["director"]} />}>
+          <Route path="/director" element={<DirectorDashboard />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}

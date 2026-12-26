@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleRoute from "./RoleRoute";
+import DashboardLayout from "../layouts/DashboardLayout";
 import LoginPage from "../pages/auth/LoginPage";
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import StudentDashboard from "../pages/student/StudentDashboard";
@@ -16,20 +17,22 @@ export default function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route element={<RoleRoute roles={["admin"]} />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-        </Route>
-        <Route element={<RoleRoute roles={["student"]} />}>
-          <Route path="/student" element={<StudentDashboard />} />
-        </Route>
-        <Route element={<RoleRoute roles={["professor"]} />}>
-          <Route path="/professor" element={<ProfessorDashboard />} />
-        </Route>
-        <Route element={<RoleRoute roles={["hod"]} />}>
-          <Route path="/hod" element={<HodDashboard />} />
-        </Route>
-        <Route element={<RoleRoute roles={["director"]} />}>
-          <Route path="/director" element={<DirectorDashboard />} />
+        <Route element={<DashboardLayout />}>
+          <Route element={<RoleRoute roles={["admin"]} />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+          </Route>
+          <Route element={<RoleRoute roles={["student"]} />}>
+            <Route path="/student" element={<StudentDashboard />} />
+          </Route>
+          <Route element={<RoleRoute roles={["professor"]} />}>
+            <Route path="/professor" element={<ProfessorDashboard />} />
+          </Route>
+          <Route element={<RoleRoute roles={["hod"]} />}>
+            <Route path="/hod" element={<HodDashboard />} />
+          </Route>
+          <Route element={<RoleRoute roles={["director"]} />}>
+            <Route path="/director" element={<DirectorDashboard />} />
+          </Route>
         </Route>
       </Route>
 

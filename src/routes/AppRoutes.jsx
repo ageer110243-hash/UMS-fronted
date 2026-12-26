@@ -9,6 +9,7 @@ import ProfessorDashboard from "../pages/professor/ProfessorDashboard";
 import HodDashboard from "../pages/hod/HodDashboard";
 import DirectorDashboard from "../pages/director/DirectorDashboard";
 import NotFoundPage from "../pages/NotFoundPage";
+import DepartmentsPage from "../pages/admin/DepartmentsPage";
 
 export default function AppRoutes() {
   return (
@@ -20,6 +21,7 @@ export default function AppRoutes() {
         <Route element={<DashboardLayout />}>
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/departments" element={<DepartmentsPage />} />
           </Route>
           <Route element={<RoleRoute roles={["student"]} />}>
             <Route path="/student" element={<StudentDashboard />} />

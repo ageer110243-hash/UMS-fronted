@@ -11,6 +11,8 @@ import DirectorDashboard from "../pages/director/DirectorDashboard";
 import NotFoundPage from "../pages/NotFoundPage";
 import DepartmentsPage from "../pages/admin/DepartmentsPage";
 import ProgramsPage from "../pages/admin/ProgramsPage";
+import CoursesPage from "../pages/admin/CoursesPage";
+import AcademicYearsPage from "../pages/admin/AcademicYearsPage";
 
 export default function AppRoutes() {
   return (
@@ -24,6 +26,8 @@ export default function AppRoutes() {
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/departments" element={<DepartmentsPage />} />
              <Route path="/admin/programs" element={<ProgramsPage />} />
+             <Route path="/admin/courses" element={<CoursesPage />} />
+             <Route path="/admin/academic-years" element={<AcademicYearsPage />} />
 
           </Route>
           <Route element={<RoleRoute roles={["student"]} />}>

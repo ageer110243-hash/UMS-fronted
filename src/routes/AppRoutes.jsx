@@ -13,6 +13,8 @@ import DepartmentsPage from "../pages/admin/DepartmentsPage";
 import ProgramsPage from "../pages/admin/ProgramsPage";
 import CoursesPage from "../pages/admin/CoursesPage";
 import AcademicYearsPage from "../pages/admin/AcademicYearsPage";
+import TermsPage from "../pages/admin/TermsPage";
+import SectionsPage from "../pages/admin/SectionsPage";
 
 export default function AppRoutes() {
   return (
@@ -28,6 +30,9 @@ export default function AppRoutes() {
              <Route path="/admin/programs" element={<ProgramsPage />} />
              <Route path="/admin/courses" element={<CoursesPage />} />
              <Route path="/admin/academic-years" element={<AcademicYearsPage />} />
+             <Route path="/admin/terms" element={<TermsPage />} />
+            <Route path="/admin/sections" element={<SectionsPage />} />
+             
 
           </Route>
           <Route element={<RoleRoute roles={["student"]} />}>

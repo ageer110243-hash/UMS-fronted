@@ -4,8 +4,7 @@ import { menuByRole, roleLabel } from "../utils/menu";
 
 export default function Sidebar({ open, onClose }) {
   const { user } = useAuth();
-  const items = menuByRole[user.role] || [];
-
+const items = [...(menuByRole[user.role] || []), { label: "Profile", path: "/profile" }];
   return (
     <>
       {/* mobile par menu khula ho to peeche ka andhera */}

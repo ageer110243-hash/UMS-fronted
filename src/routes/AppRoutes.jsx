@@ -16,6 +16,9 @@ import AcademicYearsPage from "../pages/admin/AcademicYearsPage";
 import TermsPage from "../pages/admin/TermsPage";
 import SectionsPage from "../pages/admin/SectionsPage";
 import UsersPage from "../pages/admin/UsersPage";
+import BrowseSectionsPage from "../pages/student/BrowseSectionsPage";
+import MyEnrollmentsPage from "../pages/student/MyEnrollmentsPage";
+
 
 export default function AppRoutes() {
   return (
@@ -37,8 +40,10 @@ export default function AppRoutes() {
              
 
           </Route>
-          <Route element={<RoleRoute roles={["student"]} />}>
-            <Route path="/student" element={<StudentDashboard />} />
+         <Route element={<RoleRoute roles={["student"]} />}>
+          <Route path="/student" element={<StudentDashboard />} />
+          <Route path="/student/sections" element={<BrowseSectionsPage />} />
+          <Route path="/student/enrollments" element={<MyEnrollmentsPage />} />
           </Route>
           <Route element={<RoleRoute roles={["professor"]} />}>
             <Route path="/professor" element={<ProfessorDashboard />} />

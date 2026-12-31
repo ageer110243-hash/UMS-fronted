@@ -4,3 +4,8 @@ export const formatDate = (iso) =>
     month: "short",
     year: "numeric",
   });
+
+export const formatSchedule = (schedule = []) =>
+  schedule.length
+    ? schedule.map((x) => `${x.day} ${x.startTime}-${x.endTime}`).join(", ")
+    : "-";

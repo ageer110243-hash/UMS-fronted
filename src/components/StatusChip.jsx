@@ -8,6 +8,7 @@ const styles = {
   Closed: "bg-red-100 text-red-800",
   Cancelled: "bg-red-100 text-red-800",
   Dropped: "bg-red-100 text-red-800",
+  Completed: "bg-green-100 text-green-800",
 };
 
 export default function StatusChip({ status }) {

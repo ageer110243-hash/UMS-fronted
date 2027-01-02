@@ -21,6 +21,8 @@ import MyEnrollmentsPage from "../pages/student/MyEnrollmentsPage";
 import ProfilePage from "../pages/ProfilePage";
 import RosterPage from "../pages/professor/RosterPage";
 import MySectionsPage from "../pages/professor/MySectionsPage";
+import SessionsPage from "../pages/professor/SessionsPage";
+import TimetablePage from "../pages/student/TimetablePage";
 
 
 export default function AppRoutes() {
@@ -49,13 +51,16 @@ export default function AppRoutes() {
           <Route path="/student" element={<StudentDashboard />} />
           <Route path="/student/sections" element={<BrowseSectionsPage />} />
           <Route path="/student/enrollments" element={<MyEnrollmentsPage />} />
+          <Route path="/student/timetable" element={<TimetablePage />} />
           </Route>
           <Route element={<RoleRoute roles={["professor"]} />}>
             <Route path="/professor" element={<ProfessorDashboard />} />
             <Route path="/profile" element={<ProfilePage />} /> 
              <Route path="/professor/sections" element={<MySectionsPage />} />
             <Route path="/professor/sections/:sectionId" element={<RosterPage />} />
+            <Route path="/professor/schedule" element={<SessionsPage />} />
           </Route>
+
           <Route element={<RoleRoute roles={["hod"]} />}>
             <Route path="/hod" element={<HodDashboard />} />
           </Route>

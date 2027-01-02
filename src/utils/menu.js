@@ -29,10 +29,12 @@ export const menuByRole = {
     { label: "Dashboard", path: "/student" },
     { label: "Register for sections", path: "/student/sections" },
     { label: "My enrollments", path: "/student/enrollments" },
+    { label: "Timetable", path: "/student/timetable" },
   ],
   professor: [
     { label: "Dashboard", path: "/professor" },
     { label: "My sections", path: "/professor/sections" },
+    { label: "Schedule", path: "/professor/schedule" },
   ],
   hod: [{ label: "Dashboard", path: "/hod" }],
   director: [{ label: "Dashboard", path: "/director" }],
